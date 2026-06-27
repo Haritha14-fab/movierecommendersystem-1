@@ -5,6 +5,7 @@ from functools import wraps
 
 from flask import redirect, session, url_for
 
+from config import Config
 from services.poster_service import get_movie_poster
 
 logger = logging.getLogger(__name__)
@@ -33,6 +34,24 @@ def build_movie_card(movie_title: str) -> dict:
         "title": movie_title,
         "poster": get_movie_poster(movie_title),
         "url": movie_detail_url(movie_title),
+    }
+
+
+def build_recommendation_card(recommendation: dict) -> dict:
+    """Convert a recommendation object to a movie card with url field."""
+    if not recommendation:
+        return {}
+    movie_title = recommendation.get("title", "")
+    return {
+        "title": movie_title,
+        "poster": recommendation.get("poster", Config.PLACEHOLDER_POSTER),
+        "url": movie_detail_url(movie_title),
+        # Preserve recommendation-specific fields
+        "movie_id": recommendation.get("movie_id"),
+        "score": recommendation.get("score"),
+        "match_percentage": recommendation.get("match_percentage"),
+        "strength": recommendation.get("strength"),
+        "source": recommendation.get("source"),
     }
 
 

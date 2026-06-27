@@ -86,7 +86,7 @@
                     "
                     alt="{{ movie.title }}"
                     onerror="
-                    this.src='/static/images/no-poster.jpg';
+                    this.src='/static/images/no-poster.svg';
                     ">
 
                 <div class="card-body text-center">
@@ -98,7 +98,7 @@
                     </h4>
 
                     <a
-                        href="{{ url_for('pages.movie_detail', title=movie.title) }}"
+                        href="{{ movie.url }}"
                         class="btn btn-primary">
 
                         View Details
@@ -153,7 +153,7 @@
                     "
                     alt="{{ rec.title }}"
                     onerror="
-                    this.src='/static/images/no-poster.jpg';
+                    this.src='/static/images/no-poster.svg';
                     ">
 
                 <div
@@ -175,7 +175,7 @@
                     {% endif %}
 
                     <a
-                        href="{{ url_for('pages.movie_detail', title=rec.title) }}"
+                        href="{{ rec.url }}"
                         class="btn btn-success mt-auto">
 
                         View Movie

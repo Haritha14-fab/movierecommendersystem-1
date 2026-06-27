@@ -18,15 +18,42 @@
 
     <div class="col-md-8">
         <h1 class="h2">{{ title }}</h1>
-        <p class="mb-1"><strong>IMDb Rating:</strong> {{ details.get('imdbRating', 'N/A') }}</p>
-        <p class="mb-1"><strong>Genre:</strong> {{ details.get('Genre', 'N/A') }}</p>
-        <p class="mb-1"><strong>Director:</strong> {{ details.get('Director', 'N/A') }}</p>
-        <p class="mb-3"><strong>Cast:</strong> {{ details.get('Actors', 'N/A') }}</p>
-        <p class="text-muted">{{ details.get('Plot', 'No description available.') }}</p>
+        
+        <div class="details-section mb-4">
+            <p class="mb-1"><strong>IMDb Rating:</strong> {{ details.get('imdbRating', 'N/A') }}</p>
+            <p class="mb-1"><strong>Release Date:</strong> {{ details.get('Release_Date', 'N/A') }}</p>
+            <p class="mb-1"><strong>Runtime:</strong> {{ details.get('Runtime', 'N/A') }}</p>
+            <p class="mb-1"><strong>Genre:</strong> {{ details.get('Genre', 'N/A') }}</p>
+            <p class="mb-1"><strong>Language:</strong> {{ details.get('Language', 'N/A') }}</p>
+            <p class="mb-3"><strong>Production:</strong> {{ details.get('Production_Companies', 'N/A') }}</p>
+        </div>
+
+        <div class="crew-section mb-4">
+            <p class="mb-1"><strong>Director:</strong> {{ details.get('Director', 'N/A') }}</p>
+            <p class="mb-1"><strong>Writers:</strong> {{ details.get('Writers', 'N/A') }}</p>
+            <p class="mb-3"><strong>Cast:</strong> {{ details.get('Actors', 'N/A') }}</p>
+        </div>
+
+        <div class="financial-section mb-4">
+            {% if details.get('Budget') != 'N/A' %}
+                <p class="mb-1"><strong>Budget:</strong> {{ details.get('Budget', 'N/A') }}</p>
+            {% endif %}
+            {% if details.get('Revenue') != 'N/A' %}
+                <p class="mb-3"><strong>Revenue:</strong> {{ details.get('Revenue', 'N/A') }}</p>
+            {% else %}
+                <p class="mb-3"></p>
+            {% endif %}
+        </div>
+
+        <p class="text-muted mb-4">{{ details.get('Plot', 'No description available.') }}</p>
 
         <div class="d-flex flex-wrap gap-2">
+            {% if details.get('Trailer') %}
+                <a href="{{ details.get('Trailer') }}" target="_blank" rel="noopener" class="btn btn-outline-danger">Trailer</a>
+            {% else %}
+                <a href="{{ trailer }}" target="_blank" rel="noopener" class="btn btn-outline-danger">Trailer</a>
+            {% endif %}
             <a href="{{ watch }}" target="_blank" rel="noopener" class="btn btn-success">Watch Online</a>
-            <a href="{{ trailer }}" target="_blank" rel="noopener" class="btn btn-outline-danger">Trailer</a>
             <a href="{{ url_for('pages.home') }}" class="btn btn-secondary">Back Home</a>
         </div>
     </div>

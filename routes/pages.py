@@ -13,7 +13,12 @@ from flask import (
 from config import Config
 from services.movie_metadata import fetch_movie_details
 from services.poster_service import get_movie_poster
-from utils.helpers import build_movie_card, login_required, track_viewed_movie
+from utils.helpers import (
+    build_movie_card,
+    build_recommendation_card,
+    login_required,
+    track_viewed_movie,
+)
 
 pages_bp = Blueprint("pages", __name__)
 
@@ -58,11 +63,15 @@ def search_page():
         resolved_title,
         Config.DEFAULT_RECOMMENDATION_COUNT,
     )
+    # Convert recommendations to movie cards with url field for template rendering
+    recommendations_with_urls = [
+        build_recommendation_card(rec) for rec in recommendations
+    ]
 
     return render_template(
         "search.html",
         movie=build_movie_card(resolved_title),
-        recommendations=recommendations,
+        recommendations=recommendations_with_urls,
     )
 
 
@@ -97,6 +106,8 @@ def profile():
 
     seed_title = catalog.movie_titles[0] if catalog.movie_titles else ""
     personalized = engine.recommend_by_embedding(seed_title, 8)
+    # Convert recommendations to movie cards with url field for template rendering
+    personalized_with_urls = [build_recommendation_card(rec) for rec in personalized]
 
     history_titles = session.get("view_history", [])
     history_movies = [build_movie_card(title) for title in history_titles]
@@ -105,7 +116,7 @@ def profile():
         "profile.html",
         user=session["user"],
         movie_count=len(catalog.movie_titles),
-        recommendations=personalized,
+        recommendations=personalized_with_urls,
         history_movies=history_movies,
     )
 
@@ -119,6 +130,10 @@ def movie_detail(title):
 
     track_viewed_movie(resolved_title)
     similar_movies = engine.hybrid_recommend(resolved_title, 10)
+    # Convert recommendations to movie cards with url field for template rendering
+    similar_movies_with_urls = [
+        build_recommendation_card(movie) for movie in similar_movies
+    ]
 
     return render_template(
         "movie.html",
@@ -128,7 +143,7 @@ def movie_detail(title):
         details=fetch_movie_details(resolved_title),
         trailer=f"https://www.youtube.com/results?search_query={resolved_title}+trailer",
         watch=f"https://www.youtube.com/results?search_query={resolved_title}+full+movie",
-        recommendations=similar_movies,
+        recommendations=similar_movies_with_urls,
     )
 
 

@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         </div>
                         <div class="card-body d-flex flex-column text-center">
                             <h6 class="card-title text-truncate">${movie.title}</h6>
-                            <a href="/movie.html?title=${encodeURIComponent(movie.title)}"
+                            <a href="/movie?title=${encodeURIComponent(movie.title)}"
                                class="btn btn-primary btn-sm mt-auto">View Details</a>
                         </div>
                     </div>
